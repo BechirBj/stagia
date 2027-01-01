@@ -1,0 +1,31 @@
+name: Branch Name Check
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          echo "$BRANCH" | grep -E '^((develop|main)|(build|chore|ci|docs|feat|fix|perf|refactor|research|test)/[a-zA-Z0-9._/-]+)$' \
+          || (echo "Invalid branch name.
+
+          Allowed:
+          develop
+          main
+          build/*
+          chore/*
+          ci/*
+          docs/*
+          research/*
+          feat/*
+          fix/*
+          perf/*
+          refactor/*
+          test/*" && exit 1)

@@ -1,0 +1,24 @@
+name: PR Title Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "$PR_TITLE" | grep -E '^(build|chore|ci|docs|feat|fix|perf|refactor|research|test)(\([a-zA-Z0-9_-]+\))?: .+' \
+          || (echo "Invalid PR title.
+
+          Examples:
+          docs(entities): document the backend entities
+          feat(applications): implement application submission
+          fix(auth): prevent invalid token access
+          chore(ci): configure NestJS validation
+          test(internships): add workflow unit tests" && exit 1)
