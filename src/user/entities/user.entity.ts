@@ -16,6 +16,9 @@ export class User {
   @Column({ type: 'varchar', length: 255, nullable: false })
   username: string;
 
+  @Column({ type: 'boolean', default: false })
+  emailVerified: boolean;
+
   @Column({
     type: 'enum',
     enum: UserRole,
